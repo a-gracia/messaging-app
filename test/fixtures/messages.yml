@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  sender_id: one
+  recipient_id: one
+  message: MyString
+
+two:
+  sender_id: two
+  recipient_id: two
+  message: MyString

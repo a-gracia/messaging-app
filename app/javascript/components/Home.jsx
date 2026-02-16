@@ -30,7 +30,7 @@ export default () => {
       <br />
       {isLoggedIn ? <span>User name: {authUser.email}</span> : null}
       <br />
-      <button onClick={(e) => logIn(e)}>Log in</button>
+      <button onClick={(e) => logout(e)}>Log out</button>
     </>
   );
 };
