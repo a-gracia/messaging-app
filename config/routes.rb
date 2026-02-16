@@ -1,4 +1,9 @@
 Rails.application.routes.draw do
+  get "user/me"
+  scope :api do
+    devise_for :users, defaults: { format: :json }
+  end
+
   root "homepage#index"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
