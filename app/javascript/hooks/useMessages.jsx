@@ -25,8 +25,6 @@ export default (id) => {
       .catch((error) => setError(error))
       .finally(() => setLoading(false));
   }, [id]);
-  console.log(fetchedData);
-  console.log(error);
-  console.log(loading);
+
   return { fetchedData, error, loading };
 };

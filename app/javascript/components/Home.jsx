@@ -11,22 +11,11 @@ export default () => {
     setChatId(id);
   };
 
-  const { fetchedData, error, loading } = useMessages(chatId);
-
-  let messages;
-
-  if (loading) {
-    messages = "Loading";
-  } else if (error) {
-    messages = "Error";
-  } else {
-    messages = <Messages messageData={fetchedData} />;
-  }
   return (
     <>
       <Layout>
         <ChatList handleChatSelection={handleChatSelection} />
-        {messages}
+        <Messages chatId={chatId} />
       </Layout>
     </>
   );

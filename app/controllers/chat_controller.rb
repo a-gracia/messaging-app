@@ -17,8 +17,20 @@ class ChatController < ApplicationController
   end
 
   def new
+    chat = Chat.find(params[:id])
+    message = Message.new(message: message_params[:messageContent], sender: current_user)
+    chat.messages << message
+    chat.save
+
+    render json: chat.messages
   end
 
   def destroy
+  end
+
+  private
+
+  def message_params
+    params.expect(chat: [ :messageContent ])
   end
 end

@@ -5,6 +5,7 @@ Rails.application.routes.draw do
 
     get "chat", to: "chat#index"
     get "chat/:id", to: "chat#show"
+    post "chat/:id", to: "chat#new"
   end
 
   root "homepage#index"
