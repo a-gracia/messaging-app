@@ -1,9 +1,15 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import useMessages from "../hooks/useMessages";
 
 export default ({ chatId }) => {
   const [newMessage, setNewMessage] = useState("");
   const { fetchedData, error, loading } = useMessages(chatId);
+
+  const [messagesData, setMessagesData] = useState(null);
+
+  useEffect(() => {
+    setMessagesData(fetchedData);
+  }, [fetchedData]);
 
   if (loading) {
     return "Loading";
@@ -31,13 +37,16 @@ export default ({ chatId }) => {
     });
 
     let data = await response.json();
+    setMessagesData(data);
   };
 
-  const messageList = fetchedData.map((message) => (
-    <p>
-      {message.sender_id} says: {message.message}
-    </p>
-  ));
+  const messageList = messagesData
+    ? messagesData.map((message) => (
+        <p>
+          {message.sender_id} says: {message.message}
+        </p>
+      ))
+    : null;
 
   return (
     <>
