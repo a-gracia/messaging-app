@@ -1,7 +1,7 @@
 import React from "react";
 import { useState, useEffect } from "react";
 
-export default (id) => {
+export default (id, refreshKey) => {
   const [fetchedData, setFetchedData] = useState(null);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -24,7 +24,7 @@ export default (id) => {
       .then((response) => setFetchedData(response))
       .catch((error) => setError(error))
       .finally(() => setLoading(false));
-  }, [id]);
+  }, [id, refreshKey]);
 
   return { fetchedData, error, loading };
 };

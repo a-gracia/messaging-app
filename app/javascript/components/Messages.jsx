@@ -3,13 +3,8 @@ import useMessages from "../hooks/useMessages";
 
 export default ({ chatId }) => {
   const [newMessage, setNewMessage] = useState("");
-  const { fetchedData, error, loading } = useMessages(chatId);
-
-  const [messagesData, setMessagesData] = useState(null);
-
-  useEffect(() => {
-    setMessagesData(fetchedData);
-  }, [fetchedData]);
+  const [refreshKey, setRefreshKey] = useState(0);
+  const { fetchedData, error, loading } = useMessages(chatId, refreshKey);
 
   if (loading) {
     return "Loading";
@@ -19,9 +14,7 @@ export default ({ chatId }) => {
     return "Error";
   }
 
-  const sendMessage = async (e, messageContent) => {
-    e.preventDefault();
-
+  const sendMessage = async (messageContent) => {
     const url = `/api/chat/${chatId}`;
     const token = document.querySelector('meta[name="csrf-token"]').content;
     const postData = { chat: { messageContent } };
@@ -37,16 +30,14 @@ export default ({ chatId }) => {
     });
 
     let data = await response.json();
-    setMessagesData(data);
+    setRefreshKey((key) => key + 1);
   };
 
-  const messageList = messagesData
-    ? messagesData.map((message) => (
-        <p>
-          {message.sender_id} says: {message.message}
-        </p>
-      ))
-    : null;
+  const messageList = fetchedData.map((message) => (
+    <p>
+      {message.sender_id} says: {message.message}
+    </p>
+  ));
 
   return (
     <>
@@ -62,7 +53,8 @@ export default ({ chatId }) => {
         <button
           type="submit"
           onClick={(e) => {
-            sendMessage(e, newMessage);
+            e.preventDefault();
+            sendMessage(newMessage);
             setNewMessage("");
           }}
         >
