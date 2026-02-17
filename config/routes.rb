@@ -3,14 +3,8 @@ Rails.application.routes.draw do
   scope :api do
     devise_for :users, defaults: { format: :json }
 
-    get "chat/index"
-    get "chat/show"
-    get "chat/new"
-    get "chat/destroy"
-
-    get "message/index"
-    get "message/show"
-    get "message/destroy"
+    get "chat", to: "chat#index"
+    get "chat/:id", to: "chat#show"
   end
 
   root "homepage#index"

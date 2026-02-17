@@ -6,6 +6,14 @@ class ChatController < ApplicationController
   end
 
   def show
+    chat = Chat.find(params[:id])
+
+    if chat.users.include? current_user
+      messages = Chat.find(params[:id]).messages
+      render json: messages
+    else
+      render json: { error: "Unauthorized" }, status: :unprocessable_entity
+    end
   end
 
   def new

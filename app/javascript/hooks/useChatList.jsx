@@ -7,7 +7,7 @@ export default () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch("/api/chat/index")
+    fetch("/api/chat/")
       .then((response) => {
         if (response.status >= 400) {
           throw new Error("server error");
