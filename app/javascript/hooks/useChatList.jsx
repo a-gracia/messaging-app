@@ -7,18 +7,14 @@ export default () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch("https://picsum.photos/v2/list", {
-      headers: {
-        "User-Agent": "the-odin-project",
-      },
-    })
+    fetch("/api/chat/index")
       .then((response) => {
         if (response.status >= 400) {
           throw new Error("server error");
         }
         return response.json();
       })
-      .then((response) => setFetchedData(response[0].download_url))
+      .then((response) => setFetchedData(response))
       .catch((error) => setError(error))
       .finally(() => setLoading(false));
   }, []);

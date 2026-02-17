@@ -6,11 +6,13 @@ export default () => {
 
   if (loading) return <p>Loading...</p>;
   if (error) return <p>A network error was encountered</p>;
-
+  console.log(fetchedData);
   return (
     <div>
       <h1>My chats</h1>
-      {fetchedData}
+      {fetchedData.map((chat) => (
+        <h1>{chat.name}</h1>
+      ))}
     </div>
   );
 };
