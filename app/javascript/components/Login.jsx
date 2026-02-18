@@ -39,35 +39,38 @@ export default () => {
   }
 
   return (
-    <>
-      <form action="">
-        <label htmlFor="femail">Email</label>
-        <input
-          type="text"
-          id="femail"
-          name="femail"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
+    <div className="login-container">
+      <div className="login">
+        <h1>Welcome to Messaging App</h1>
 
-        <label htmlFor="fpassword">Password</label>
-        <input
-          type="password"
-          id="fpassword"
-          name="fpassword"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
+        <form action="">
+          <input
+            type="text"
+            id="femail"
+            name="femail"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="Email"
+          />
 
-        <button
-          type="submit"
-          onClick={async (e) => {
-            await login(e);
-          }}
-        >
-          Log in
-        </button>
-      </form>
-    </>
+          <input
+            type="password"
+            id="fpassword"
+            name="fpassword"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="Password"
+          />
+          <button
+            type="submit"
+            onClick={async (e) => {
+              await login(e);
+            }}
+          >
+            Log in
+          </button>
+        </form>
+      </div>
+    </div>
   );
 };
