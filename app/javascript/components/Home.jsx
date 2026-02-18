@@ -32,11 +32,13 @@ export default () => {
   return (
     <>
       <Layout>
-        <SearchBox
-          setRefreshChatListKey={setRefreshChatListKey}
-          setChatId={setChatId}
-        />
-        {chatListData}
+        <div className="list-container">
+          <SearchBox
+            setRefreshChatListKey={setRefreshChatListKey}
+            setChatId={setChatId}
+          />
+          {chatListData}
+        </div>
         <Messages chatId={chatId} />
       </Layout>
     </>

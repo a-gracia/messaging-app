@@ -7,8 +7,7 @@ export default ({ handleChatSelection, fetchedData }) => {
   const { authUser, setAuthUser, isLoggedIn, setIsLoggedIn } = useAuth();
 
   return (
-    <div>
-      <h1>My chats</h1>
+    <div className="list">
       {fetchedData.map((chat) => {
         const users = chat.users;
         let chatName;

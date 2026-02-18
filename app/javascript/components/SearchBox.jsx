@@ -47,7 +47,7 @@ export default ({ setRefreshChatListKey, setChatId }) => {
   };
 
   return (
-    <div>
+    <div className="search-box">
       <input
         type="search"
         name=""
@@ -58,25 +58,17 @@ export default ({ setRefreshChatListKey, setChatId }) => {
           setSearchValue(e.target.value);
         }}
       />
-      <div>
-        {searchResults ? (
-          <div>
-            {searchResults.email}
-            <button
-              onClick={async (e) => {
-                e.preventDefault();
-                setSearchValue("");
-                const newChatId = await newChat(e, searchResults.id);
-                setRefreshChatListKey((key) => key + 1);
-                setChatId(newChatId);
-              }}
-            >
-              Send message
-            </button>
-          </div>
-        ) : (
-          ""
-        )}
+      <div
+        className={searchResults ? "search-results" : "hidden"}
+        onClick={async (e) => {
+          e.preventDefault();
+          setSearchValue("");
+          const newChatId = await newChat(e, searchResults.id);
+          setRefreshChatListKey((key) => key + 1);
+          setChatId(newChatId);
+        }}
+      >
+        {searchResults ? <>{searchResults.email}</> : ""}
       </div>
     </div>
   );

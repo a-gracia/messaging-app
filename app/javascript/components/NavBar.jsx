@@ -25,12 +25,13 @@ export default () => {
   }
 
   return (
-    <>
-      <span>User is currently: {isLoggedIn ? "Logged in" : "logged out"}</span>
-      <br />
-      {isLoggedIn ? <span>User name: {authUser.email}</span> : null}
-      <br />
-      <button onClick={(e) => logout(e)}>Log out</button>
-    </>
+    <nav>
+      <span className="logo">Messaging App</span>
+
+      <div>
+        {isLoggedIn ? <span>{authUser.email}</span> : null}
+        <button onClick={(e) => logout(e)}>Log out</button>
+      </div>
+    </nav>
   );
 };

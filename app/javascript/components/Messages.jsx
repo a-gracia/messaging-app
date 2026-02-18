@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import useMessages from "../hooks/useMessages";
 import { useAuth } from "../contexts/AuthContext";
 
@@ -8,8 +8,16 @@ export default ({ chatId }) => {
   const [refreshKey, setRefreshKey] = useState(0);
   const { fetchedData, error, loading } = useMessages(chatId, refreshKey);
 
+  const containerRef = useRef(null);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    el.scrollTop = el.scrollHeight;
+  }, [fetchedData]);
+
   if (loading) {
-    return "Loading";
+    return "";
   }
 
   if (error) {
@@ -35,16 +43,21 @@ export default ({ chatId }) => {
     setRefreshKey((key) => key + 1);
   };
 
-  const messageList = fetchedData.map((message) => (
-    <p>
-      {message.sender.email === authUser.email ? "You" : message.sender.email}:{" "}
-      {message.message}
-    </p>
-  ));
+  const messageList = fetchedData.map((message) => {
+    const currentUser = message.sender.email === authUser.email;
+    return (
+      <div className={currentUser ? "right-message" : "left-message"}>
+        <p className="message">{message.message}</p>
+        <p>{currentUser ? "You" : message.sender.email}</p>
+      </div>
+    );
+  });
 
   return (
-    <>
-      {messageList}
+    <div className="messages-container">
+      <div className="messages" ref={containerRef}>
+        {messageList}
+      </div>
       <form>
         <input
           type="text"
@@ -64,6 +77,6 @@ export default ({ chatId }) => {
           Send
         </button>
       </form>
-    </>
+    </div>
   );
 };

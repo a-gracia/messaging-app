@@ -2,13 +2,14 @@ import React from "react";
 
 export default ({ id, name, handleChatSelection, chatName }) => {
   return (
-    <button
+    <div
+      className="list-element"
       onClick={(e) => {
         e.preventDefault();
         handleChatSelection(id);
       }}
     >
       {chatName}
-    </button>
+    </div>
   );
 };
