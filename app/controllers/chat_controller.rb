@@ -2,7 +2,7 @@ class ChatController < ApplicationController
   before_action :authenticate_user!
   def index
     chats = Chat.joins(:chat_users).where(chat_users: { user_id: current_user.id })
-    render json: chats
+    render json: chats, include: [ :users ]
   end
 
   def show

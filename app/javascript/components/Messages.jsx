@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from "react";
 import useMessages from "../hooks/useMessages";
+import { useAuth } from "../contexts/AuthContext";
 
 export default ({ chatId }) => {
+  const { authUser, setAuthUser, isLoggedIn, setIsLoggedIn } = useAuth();
   const [newMessage, setNewMessage] = useState("");
   const [refreshKey, setRefreshKey] = useState(0);
   const { fetchedData, error, loading } = useMessages(chatId, refreshKey);
@@ -35,7 +37,8 @@ export default ({ chatId }) => {
 
   const messageList = fetchedData.map((message) => (
     <p>
-      {message.sender.email} says: {message.message}
+      {message.sender.email === authUser.email ? "You" : message.sender.email}:{" "}
+      {message.message}
     </p>
   ));
 
