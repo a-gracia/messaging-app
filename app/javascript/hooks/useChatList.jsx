@@ -1,7 +1,7 @@
 import React from "react";
 import { useState, useEffect } from "react";
 
-export default () => {
+export default (refreshChatListKey) => {
   const [fetchedData, setFetchedData] = useState(null);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -17,7 +17,7 @@ export default () => {
       .then((response) => setFetchedData(response))
       .catch((error) => setError(error))
       .finally(() => setLoading(false));
-  }, []);
+  }, [refreshChatListKey]);
 
   return { fetchedData, error, loading };
 };

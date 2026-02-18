@@ -15,7 +15,7 @@ export default ({ chatId }) => {
   }
 
   const sendMessage = async (messageContent) => {
-    const url = `/api/chat/${chatId}`;
+    const url = `/api/chat/new_message/${chatId}`;
     const token = document.querySelector('meta[name="csrf-token"]').content;
     const postData = { chat: { messageContent } };
     const response = await fetch(url, {
@@ -35,7 +35,7 @@ export default ({ chatId }) => {
 
   const messageList = fetchedData.map((message) => (
     <p>
-      {message.sender_id} says: {message.message}
+      {message.sender.email} says: {message.message}
     </p>
   ));
 
